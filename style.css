@@ -1,0 +1,91 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(
+        to bottom,
+        #87ceeb,
+        #e0f7fa
+    );
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #123456;
+    margin-bottom: 100px;
+}
+
+.container {
+    position: relative;
+    width: 200px;
+    height: 250px;
+}
+
+.ball {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        white,
+        #ff5555 30%,
+        #cc0000 75%,
+        #660000
+    );
+
+    position: absolute;
+    left: 60px;
+
+    box-shadow: 
+        inset -8px -10px 15px rgba(0,0,0,0.3),
+        5px 10px 15px rgba(0,0,0,0.2);
+
+    animation: bounce 1s infinite ease-in-out;
+}
+
+.shadow {
+    width: 80px;
+    height: 15px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+
+    position: absolute;
+    left: 60px;
+    bottom: 0;
+
+    filter: blur(5px);
+
+    animation: shadow 1s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        top: 0;
+    }
+
+    50% {
+        top: 160px;
+    }
+}
+
+@keyframes shadow {
+    0%, 100% {
+        transform: scale(0.6);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
